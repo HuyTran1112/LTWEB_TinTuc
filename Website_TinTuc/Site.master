@@ -1,0 +1,103 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="SiteMaster" %>
+
+<!DOCTYPE html>
+<html lang="vi">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Web Tin Tức</title>
+    <style>
+        :root { --mau:#b91c1c; --nen:#f3f4f6; --chu:#111827; --xam:#6b7280; --vien:#e5e7eb; }
+        * { box-sizing:border-box; }
+        body { margin:0; font-family:Segoe UI,Arial,sans-serif; background:var(--nen); color:var(--chu); line-height:1.5; }
+        a { color:inherit; text-decoration:none; } a:hover { color:var(--mau); }
+        .wrap { max-width:1100px; margin:0 auto; padding:0 16px; }
+        .top { background:#fff; border-bottom:3px solid var(--mau); }
+        .bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:12px 16px; }
+        .logo { font-size:1.6rem; font-weight:800; color:var(--mau); letter-spacing:.5px; }
+        .search input[type=text] { padding:7px 10px; border:1px solid var(--vien); border-radius:4px; width:200px; }
+        .userbar { font-size:.9rem; display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+        .userbar a, .userbar .lnk { color:var(--mau); font-weight:600; }
+        .cats { background:var(--mau); } .cats .wrap { display:flex; flex-wrap:wrap; }
+        .cats a { color:#fff; padding:10px 14px; font-weight:600; display:inline-block; } .cats a:hover { background:#991b1b; color:#fff; }
+        .page { padding:20px 16px 40px; }
+        .layout { display:grid; grid-template-columns:1fr 300px; gap:24px; } @media(max-width:800px){ .layout{grid-template-columns:1fr;} }
+        .box { background:#fff; border:1px solid var(--vien); border-radius:6px; padding:16px; margin-bottom:20px; }
+        h2.sec { margin:0 0 12px; font-size:1.2rem; border-left:4px solid var(--mau); padding-left:10px; }
+        .card { display:flex; gap:14px; background:#fff; border:1px solid var(--vien); border-radius:6px; margin-bottom:14px; overflow:hidden; }
+        .card .thumb { width:240px; height:150px; object-fit:cover; display:block; }
+        .card .body { padding:10px 14px 10px 0; } .card h3 { margin:4px 0 6px; font-size:1.1rem; } .card p { margin:0 0 6px; color:#374151; }
+        @media(max-width:600px){ .card{flex-direction:column;} .card .thumb{width:100%;height:180px;} .card .body{padding:0 12px 12px;} }
+        .cat { color:var(--mau); font-size:.8rem; font-weight:700; text-transform:uppercase; }
+        .meta { color:var(--xam); font-size:.8rem; }
+        .hero { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
+        .hero-item img { width:100%; height:130px; object-fit:cover; border-radius:4px; display:block; } .hero-item h3 { font-size:1rem; margin:6px 0 0; }
+        .side ol { margin:0; padding-left:20px; } .side li { margin-bottom:8px; }
+        .article h1 { margin:0 0 8px; font-size:1.9rem; line-height:1.25; } .article .tomtat { font-weight:600; font-size:1.05rem; color:#374151; }
+        .article .noidung img { max-width:100%; height:auto; } .article .anh { max-width:100%; border-radius:4px; margin:10px 0; }
+        .form { max-width:760px; } .form .row { margin-bottom:12px; } .form label { display:block; font-weight:600; margin-bottom:4px; }
+        .form input[type=text], .form input[type=password], .form textarea, .form select { width:100%; padding:8px 10px; border:1px solid #d1d5db; border-radius:4px; font:inherit; }
+        .btn { background:var(--mau); color:#fff; border:0; padding:8px 18px; border-radius:4px; font-weight:600; cursor:pointer; display:inline-block; }
+        .btn:hover { background:#991b1b; color:#fff; } .btn.phu { background:#6b7280; }
+        .msg { display:block; padding:10px 14px; border-radius:4px; margin-bottom:14px; } .msg.ok { background:#dcfce7; color:#166534; } .msg.err { background:#fee2e2; color:#991b1b; }
+        .err-inline { color:#b91c1c; } .summary { color:#b91c1c; margin-bottom:10px; }
+        table.grid { width:100%; border-collapse:collapse; background:#fff; } .grid th { background:#374151; color:#fff; text-align:left; padding:8px; font-size:.85rem; }
+        .grid td { padding:8px; border-bottom:1px solid var(--vien); vertical-align:top; font-size:.9rem; } .grid a { color:#1d4ed8; } .grid td a + a, .grid td a + input { margin-left:8px; }
+        .grid .pager td { text-align:center; border:0; } .grid .pager a, .grid .pager span { margin:0 4px; }
+        .tt { padding:2px 8px; border-radius:10px; font-size:.78rem; font-weight:600; } .tt0 { background:#fef3c7; color:#92400e; } .tt1 { background:#dcfce7; color:#166534; } .tt2 { background:#fee2e2; color:#991b1b; }
+        .lydo { color:#991b1b; font-size:.8rem; margin-top:4px; }
+        .pager-box { text-align:center; margin:16px 0; } .pager-box a { margin:0 10px; font-weight:600; color:var(--mau); }
+        .binhluan { border-bottom:1px solid var(--vien); padding:10px 0; } .binhluan .ten { font-weight:700; }
+        footer { text-align:center; color:var(--xam); padding:20px; font-size:.85rem; }
+    </style>
+    <asp:ContentPlaceHolder ID="cphHead" runat="server"></asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <header class="top">
+            <div class="wrap bar">
+                <asp:HyperLink ID="hlLogo" runat="server" NavigateUrl="~/Trangchu.aspx" CssClass="logo" Text="WEB TIN TỨC"></asp:HyperLink>
+
+                <asp:Panel ID="pnlTim" runat="server" DefaultButton="btnTimKiem" CssClass="search">
+                    <asp:TextBox ID="txtTimKiem" runat="server" placeholder="Tìm kiếm tin tức..."></asp:TextBox>
+                    <asp:Button ID="btnTimKiem" runat="server" Text="Tìm" CssClass="btn" CausesValidation="false" OnClick="btnTimKiem_Click" />
+                </asp:Panel>
+
+                <div class="userbar">
+                    <asp:Panel ID="pnlKhach" runat="server">
+                        <asp:HyperLink ID="hlDangNhap" runat="server" NavigateUrl="~/Dang_nhap.aspx" Text="Đăng nhập"></asp:HyperLink>
+                        &nbsp;|&nbsp;
+                        <asp:HyperLink ID="hlDangKy" runat="server" NavigateUrl="~/Dang_ky.aspx" Text="Đăng ký"></asp:HyperLink>
+                    </asp:Panel>
+                    <asp:Panel ID="pnlThanhVien" runat="server" Visible="false">
+                        Xin chào, <b><asp:Label ID="lblXinChao" runat="server"></asp:Label></b>
+                        &nbsp;|&nbsp;
+                        <asp:HyperLink ID="hlVietBai" runat="server" NavigateUrl="~/Admin/Themmoi_BaiViet.aspx" Text="Viết bài"></asp:HyperLink>
+                        <asp:HyperLink ID="hlQuanLyBai" runat="server" NavigateUrl="~/Admin/Quanli_BaiViet.aspx" Text="Quản lý bài viết"></asp:HyperLink>
+                        <asp:HyperLink ID="hlQuanLyCM" runat="server" NavigateUrl="~/Admin/QuanLi_ChuyenMuc.aspx" Text="Chuyên mục"></asp:HyperLink>
+                        <asp:HyperLink ID="hlQuanLyTK" runat="server" NavigateUrl="~/Admin/QuanLi_TaiKhoan.aspx" Text="Tài khoản"></asp:HyperLink>
+                        <asp:LinkButton ID="lnkDangXuat" runat="server" CssClass="lnk" CausesValidation="false" OnClick="lnkDangXuat_Click">Đăng xuất</asp:LinkButton>
+                    </asp:Panel>
+                </div>
+            </div>
+        </header>
+
+        <nav class="cats">
+            <div class="wrap">
+                <asp:HyperLink ID="hlTrangChu" runat="server" NavigateUrl="~/Trangchu.aspx" Text="Trang chủ"></asp:HyperLink>
+                <asp:Repeater ID="rptChuyenMuc" runat="server" EnableViewState="false">
+                    <ItemTemplate>
+                        <a href="<%# ResolveUrl("~/Trangchu.aspx") %>?cm=<%# Eval("MaCM") %>"><%#: Eval("TenCM") %></a>
+                    </ItemTemplate>
+                </asp:Repeater>
+            </div>
+        </nav>
+
+        <div class="wrap page">
+            <asp:ContentPlaceHolder ID="cphNoiDung" runat="server"></asp:ContentPlaceHolder>
+        </div>
+
+        <footer>&copy; Web Tin Tức - Bài thực hành Lập trình Web ASP.NET</footer>
+    </form>
+</body>
+</html>

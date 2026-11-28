@@ -1,0 +1,100 @@
+﻿<!-- Dán vào CNTT2B.csproj (hoặc dùng Show All Files > Include In Project) -->
+<ItemGroup>
+  <Content Include="Admin\QuanLi_ChuyenMuc.aspx" />
+  <Content Include="Admin\QuanLi_TaiKhoan.aspx" />
+  <Content Include="Admin\Quanli_BaiViet.aspx" />
+  <Content Include="Admin\Sua_BaiViet.aspx" />
+  <Content Include="Admin\Themmoi_BaiViet.aspx" />
+  <Content Include="ChiTiet.aspx" />
+  <Content Include="Dang_ky.aspx" />
+  <Content Include="Dang_nhap.aspx" />
+  <Content Include="Site.master" />
+  <Content Include="Trangchu.aspx" />
+</ItemGroup>
+<ItemGroup>
+  <Compile Include="Admin\QuanLi_ChuyenMuc.aspx.cs">
+    <DependentUpon>QuanLi_ChuyenMuc.aspx</DependentUpon>
+    <SubType>ASPXCodeBehind</SubType>
+  </Compile>
+  <Compile Include="Admin\QuanLi_ChuyenMuc.aspx.designer.cs">
+    <DependentUpon>QuanLi_ChuyenMuc.aspx</DependentUpon>
+  </Compile>
+  <Compile Include="Admin\QuanLi_TaiKhoan.aspx.cs">
+    <DependentUpon>QuanLi_TaiKhoan.aspx</DependentUpon>
+    <SubType>ASPXCodeBehind</SubType>
+  </Compile>
+  <Compile Include="Admin\QuanLi_TaiKhoan.aspx.designer.cs">
+    <DependentUpon>QuanLi_TaiKhoan.aspx</DependentUpon>
+  </Compile>
+  <Compile Include="Admin\Quanli_BaiViet.aspx.cs">
+    <DependentUpon>Quanli_BaiViet.aspx</DependentUpon>
+    <SubType>ASPXCodeBehind</SubType>
+  </Compile>
+  <Compile Include="Admin\Quanli_BaiViet.aspx.designer.cs">
+    <DependentUpon>Quanli_BaiViet.aspx</DependentUpon>
+  </Compile>
+  <Compile Include="Admin\Sua_BaiViet.aspx.cs">
+    <DependentUpon>Sua_BaiViet.aspx</DependentUpon>
+    <SubType>ASPXCodeBehind</SubType>
+  </Compile>
+  <Compile Include="Admin\Sua_BaiViet.aspx.designer.cs">
+    <DependentUpon>Sua_BaiViet.aspx</DependentUpon>
+  </Compile>
+  <Compile Include="Admin\Themmoi_BaiViet.aspx.cs">
+    <DependentUpon>Themmoi_BaiViet.aspx</DependentUpon>
+    <SubType>ASPXCodeBehind</SubType>
+  </Compile>
+  <Compile Include="Admin\Themmoi_BaiViet.aspx.designer.cs">
+    <DependentUpon>Themmoi_BaiViet.aspx</DependentUpon>
+  </Compile>
+  <Compile Include="ChiTiet.aspx.cs">
+    <DependentUpon>ChiTiet.aspx</DependentUpon>
+    <SubType>ASPXCodeBehind</SubType>
+  </Compile>
+  <Compile Include="ChiTiet.aspx.designer.cs">
+    <DependentUpon>ChiTiet.aspx</DependentUpon>
+  </Compile>
+  <Compile Include="Dang_ky.aspx.cs">
+    <DependentUpon>Dang_ky.aspx</DependentUpon>
+    <SubType>ASPXCodeBehind</SubType>
+  </Compile>
+  <Compile Include="Dang_ky.aspx.designer.cs">
+    <DependentUpon>Dang_ky.aspx</DependentUpon>
+  </Compile>
+  <Compile Include="Dang_nhap.aspx.cs">
+    <DependentUpon>Dang_nhap.aspx</DependentUpon>
+    <SubType>ASPXCodeBehind</SubType>
+  </Compile>
+  <Compile Include="Dang_nhap.aspx.designer.cs">
+    <DependentUpon>Dang_nhap.aspx</DependentUpon>
+  </Compile>
+  <Compile Include="Site.master.cs">
+    <DependentUpon>Site.master</DependentUpon>
+    <SubType>ASPXCodeBehind</SubType>
+  </Compile>
+  <Compile Include="Site.master.designer.cs">
+    <DependentUpon>Site.master</DependentUpon>
+  </Compile>
+  <Compile Include="Trangchu.aspx.cs">
+    <DependentUpon>Trangchu.aspx</DependentUpon>
+    <SubType>ASPXCodeBehind</SubType>
+  </Compile>
+  <Compile Include="Trangchu.aspx.designer.cs">
+    <DependentUpon>Trangchu.aspx</DependentUpon>
+  </Compile>
+  <Compile Include="App_Code\BaiViet.cs" />
+  <Compile Include="App_Code\BasePage.cs" />
+  <Compile Include="App_Code\BinhLuan.cs" />
+  <Compile Include="App_Code\ChuyenMuc.cs" />
+  <Compile Include="App_Code\DAO_BAI_VIET.cs" />
+  <Compile Include="App_Code\DAO_BINH_LUAN.cs" />
+  <Compile Include="App_Code\DAO_CHUYEN_MUC.cs" />
+  <Compile Include="App_Code\DAO_TAI_KHOAN.cs" />
+  <Compile Include="App_Code\DataProvider.cs" />
+  <Compile Include="App_Code\NguoiXem.cs" />
+  <Compile Include="App_Code\NhaBao.cs" />
+  <Compile Include="App_Code\PhienLamViec.cs" />
+  <Compile Include="App_Code\QTV.cs" />
+  <Compile Include="App_Code\TaiKhoan.cs" />
+  <Compile Include="App_Code\TienIch.cs" />
+</ItemGroup>

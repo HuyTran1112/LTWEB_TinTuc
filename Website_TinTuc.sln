@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37628.2 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Website_TinTuc", "Website_TinTuc\Website_TinTuc.csproj", "{C01FEC8D-FFE4-4027-9737-6D87C41BF34B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C01FEC8D-FFE4-4027-9737-6D87C41BF34B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C01FEC8D-FFE4-4027-9737-6D87C41BF34B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C01FEC8D-FFE4-4027-9737-6D87C41BF34B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C01FEC8D-FFE4-4027-9737-6D87C41BF34B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {DD1C22E3-73B2-4FD1-BF4A-74AEC28A5FF3}
+	EndGlobalSection
+EndGlobal
