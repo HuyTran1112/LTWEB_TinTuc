@@ -723,6 +723,15 @@
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="App_Code\NguoiDung.cs" />
+    <Compile Include="App_Code\QTV.cs" />
+    <Compile Include="App_Code\NhaBao.cs" />
+    <Compile Include="App_Code\NguoiXem.cs" />
+    <Compile Include="App_Code\ChuyenMuc.cs" />
+    <Compile Include="App_Code\BaiViet.cs" />
+    <Compile Include="App_Code\DAO_BAIVIET.cs" />
+    <Compile Include="App_Code\DAO_CHUYENMUC.cs" />
+    <Compile Include="App_Code\DAO_TAIKHOAN.cs" />
     <Compile Include="BasePage.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -757,7 +766,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="AnhBaiViet\" />
-    <Folder Include="App_Code\" />
     <Folder Include="images\" />
   </ItemGroup>
   <PropertyGroup>
