@@ -1,0 +1,38 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="BTL_WebTinTuc.Site" %>
+
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <meta charset="utf-8" />
+    <title>Website Tin Tức</title>
+    <style type="text/css">
+        body { font-family: Arial, sans-serif; margin: 0; background: #f4f6f9; color: #222; }
+        .container { width: 980px; margin: 0 auto; background: #fff; padding: 16px 24px; min-height: 92vh; }
+        .topbar { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #0055a5; padding-bottom: 10px; margin-bottom: 16px; }
+        .brand { font-size: 22px; font-weight: bold; color: #0055a5; text-decoration: none; }
+        .nav-right a { margin-left: 12px; color: #0055a5; text-decoration: none; font-size: 14px; }
+    </style>
+    <asp:ContentPlaceHolder ID="cph_Head" runat="server"></asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div class="container">
+            <div class="topbar">
+                <asp:HyperLink ID="hl_Logo" runat="server" CssClass="brand" NavigateUrl="~/TrangChu.aspx">WEBSITE TIN TỨC</asp:HyperLink>
+                <div class="nav-right">
+                    <asp:Label ID="lb_Chao" runat="server"></asp:Label>
+                    <asp:HyperLink ID="hl_QuanTri" runat="server" NavigateUrl="~/Admin/QuanLyBaiViet.aspx" Visible="false">Quản trị bài viết</asp:HyperLink>
+                    <asp:HyperLink ID="hl_DangNhap" runat="server" NavigateUrl="~/DangNhap.aspx">Đăng nhập</asp:HyperLink>
+                    <asp:HyperLink ID="hl_DangKy" runat="server" NavigateUrl="~/DangKy.aspx">Đăng ký</asp:HyperLink>
+                    <%-- CausesValidation="false" để không bị Validator chặn khi bấm Đăng xuất --%>
+                    <asp:LinkButton ID="lbn_DangXuat" runat="server" CausesValidation="false" Visible="false" OnClick="lbn_DangXuat_Click">Đăng xuất</asp:LinkButton>
+                </div>
+            </div>
+
+            <%-- Chỗ trống để các trang con đổ nội dung riêng vào --%>
+            <asp:ContentPlaceHolder ID="cph_NoiDung" runat="server"></asp:ContentPlaceHolder>
+
+        </div>
+    </form>
+</body>
+</html>
