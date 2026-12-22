@@ -5,11 +5,11 @@ using System.Runtime.InteropServices;
 // General Information about an assembly is controlled through the following 
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
-[assembly: AssemblyTitle("Website_TinTuc")]
+[assembly: AssemblyTitle("BTL_WebTinTuc")]
 [assembly: AssemblyDescription("")]
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("")]
-[assembly: AssemblyProduct("Website_TinTuc")]
+[assembly: AssemblyProduct("BTL_WebTinTuc")]
 [assembly: AssemblyCopyright("Copyright ©  2026")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
@@ -20,7 +20,7 @@ using System.Runtime.InteropServices;
 [assembly: ComVisible(false)]
 
 // The following GUID is for the ID of the typelib if this project is exposed to COM
-[assembly: Guid("c01fec8d-ffe4-4027-9737-6d87c41bf34b")]
+[assembly: Guid("045d6eab-cf77-4e3d-b1f4-e08e23cf7363")]
 
 // Version information for an assembly consists of the following four values:
 //

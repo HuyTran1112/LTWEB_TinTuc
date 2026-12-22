@@ -7,16 +7,16 @@
     <ProductVersion>
     </ProductVersion>
     <SchemaVersion>2.0</SchemaVersion>
-    <ProjectGuid>{C01FEC8D-FFE4-4027-9737-6D87C41BF34B}</ProjectGuid>
+    <ProjectGuid>{045D6EAB-CF77-4E3D-B1F4-E08E23CF7363}</ProjectGuid>
     <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>Website_TinTuc</RootNamespace>
-    <AssemblyName>Website_TinTuc</AssemblyName>
+    <RootNamespace>BTL_WebTinTuc</RootNamespace>
+    <AssemblyName>BTL_WebTinTuc</AssemblyName>
     <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
     <UseIISExpress>true</UseIISExpress>
     <Use64BitIISExpress />
-    <IISExpressSSLPort>44308</IISExpressSSLPort>
+    <IISExpressSSLPort>44387</IISExpressSSLPort>
     <IISExpressAnonymousAuthentication />
     <IISExpressWindowsAuthentication />
     <IISExpressUseClassicPipelineMode />
@@ -73,11 +73,6 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Admin\Quanli_BaiViet.aspx" />
-    <Content Include="Admin\QuanLi_ChuyenMuc.aspx" />
-    <Content Include="Admin\QuanLi_TaiKhoan.aspx" />
-    <Content Include="Admin\Sua_BaiViet.aspx" />
-    <Content Include="Admin\Themmoi_BaiViet.aspx" />
     <Content Include="aspnet_client\FreeTextBox\FTB-FreeTextBox.js" />
     <Content Include="aspnet_client\FreeTextBox\FTB-ImageGallery.js" />
     <Content Include="aspnet_client\FreeTextBox\FTB-Pro.js" />
@@ -722,104 +717,14 @@
     <Content Include="aspnet_client\FreeTextBox\utility\folder.small.gif" />
     <Content Include="aspnet_client\FreeTextBox\utility\folder.up.gif" />
     <Content Include="aspnet_client\FreeTextBox\utility\image.gif" />
-    <Content Include="ChiTiet.aspx" />
-    <Content Include="Dang_ky.aspx" />
-    <Content Include="Dang_nhap.aspx" />
-    <None Include="Database\csproj_snippet.txt" />
-    <None Include="Database\WEBTINTUC.sql" />
-    <Content Include="images\no-image.svg" />
-    <Content Include="Trangchu.aspx" />
+    <Content Include="bin\FreeTextBox.dll" />
+    <Content Include="bin\SqlDataAccess.dll" />
+    <Content Include="Admin\ftb.imagegallery.aspx" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Admin\Quanli_BaiViet.aspx.cs">
-      <DependentUpon>Quanli_BaiViet.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="Admin\Quanli_BaiViet.aspx.designer.cs">
-      <DependentUpon>Quanli_BaiViet.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="Admin\QuanLi_ChuyenMuc.aspx.cs">
-      <DependentUpon>QuanLi_ChuyenMuc.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="Admin\QuanLi_ChuyenMuc.aspx.designer.cs">
-      <DependentUpon>QuanLi_ChuyenMuc.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="Admin\QuanLi_TaiKhoan.aspx.cs">
-      <DependentUpon>QuanLi_TaiKhoan.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="Admin\QuanLi_TaiKhoan.aspx.designer.cs">
-      <DependentUpon>QuanLi_TaiKhoan.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="Admin\Sua_BaiViet.aspx.cs">
-      <DependentUpon>Sua_BaiViet.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="Admin\Sua_BaiViet.aspx.designer.cs">
-      <DependentUpon>Sua_BaiViet.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="Admin\Themmoi_BaiViet.aspx.cs">
-      <DependentUpon>Themmoi_BaiViet.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="Admin\Themmoi_BaiViet.aspx.designer.cs">
-      <DependentUpon>Themmoi_BaiViet.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="App_Code\BaiViet.cs" />
-    <Compile Include="App_Code\BasePage.cs">
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="App_Code\BinhLuan.cs" />
-    <Compile Include="App_Code\ChuyenMuc.cs" />
-    <Compile Include="App_Code\DAO_BAI_VIET.cs" />
-    <Compile Include="App_Code\DAO_BINH_LUAN.cs" />
-    <Compile Include="App_Code\DAO_CHUYEN_MUC.cs" />
-    <Compile Include="App_Code\DAO_TAI_KHOAN.cs" />
-    <Compile Include="App_Code\DataProvider.cs" />
-    <Compile Include="App_Code\NguoiXem.cs" />
-    <Compile Include="App_Code\NhaBao.cs" />
-    <Compile Include="App_Code\PhienLamViec.cs" />
-    <Compile Include="App_Code\QTV.cs" />
-    <Compile Include="App_Code\TaiKhoan.cs" />
-    <Compile Include="App_Code\TienIch.cs" />
-    <Compile Include="ChiTiet.aspx.cs">
-      <DependentUpon>ChiTiet.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="ChiTiet.aspx.designer.cs">
-      <DependentUpon>ChiTiet.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="Dang_ky.aspx.cs">
-      <DependentUpon>Dang_ky.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="Dang_ky.aspx.designer.cs">
-      <DependentUpon>Dang_ky.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="Dang_nhap.aspx.cs">
-      <DependentUpon>Dang_nhap.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="Dang_nhap.aspx.designer.cs">
-      <DependentUpon>Dang_nhap.aspx</DependentUpon>
-    </Compile>
+    <Compile Include="BasePage.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Site.master.cs">
-      <DependentUpon>Site.master</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="Site.master.designer.cs">
-      <DependentUpon>Site.master</DependentUpon>
-    </Compile>
-    <Compile Include="Trangchu.aspx.cs">
-      <DependentUpon>Trangchu.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="Trangchu.aspx.designer.cs">
-      <DependentUpon>Trangchu.aspx</DependentUpon>
-    </Compile>
   </ItemGroup>
   <ItemGroup>
     <Content Include="aspnet_client\FreeTextBox\images\css\Thumbs.db" />
@@ -842,15 +747,18 @@
     <Content Include="aspnet_client\FreeTextBox\officeXP\subs\Thumbs.db" />
     <Content Include="aspnet_client\FreeTextBox\officeXP\Thumbs.db" />
     <Content Include="aspnet_client\FreeTextBox\utility\Thumbs.db" />
-    <Content Include="AnhCC\.gitkeep" />
     <None Include="packages.config" />
-    <Content Include="Site.master" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
     <None Include="Web.Release.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="AnhBaiViet\" />
+    <Folder Include="App_Code\" />
+    <Folder Include="images\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
@@ -865,9 +773,9 @@
         <WebProjectProperties>
           <UseIIS>True</UseIIS>
           <AutoAssignPort>True</AutoAssignPort>
-          <DevelopmentServerPort>56809</DevelopmentServerPort>
+          <DevelopmentServerPort>52100</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>https://localhost:44308/</IISUrl>
+          <IISUrl>https://localhost:44387/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
