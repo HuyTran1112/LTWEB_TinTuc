@@ -74,6 +74,8 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Admin\QuanLyBaiViet.aspx" />
+    <Content Include="Admin\QuanLyChuyenMuc.aspx" />
+    <Content Include="Admin\QuanLyTaiKhoan.aspx" />
     <Content Include="Admin\SuaBaiViet.aspx" />
     <Content Include="Admin\ThemMoiBaiViet.aspx" />
     <Content Include="aspnet_client\FreeTextBox\FTB-FreeTextBox.js" />
@@ -736,6 +738,20 @@
     </Compile>
     <Compile Include="Admin\QuanLyBaiViet.aspx.designer.cs">
       <DependentUpon>QuanLyBaiViet.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\QuanLyChuyenMuc.aspx.cs">
+      <DependentUpon>QuanLyChuyenMuc.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\QuanLyChuyenMuc.aspx.designer.cs">
+      <DependentUpon>QuanLyChuyenMuc.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\QuanLyTaiKhoan.aspx.cs">
+      <DependentUpon>QuanLyTaiKhoan.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\QuanLyTaiKhoan.aspx.designer.cs">
+      <DependentUpon>QuanLyTaiKhoan.aspx</DependentUpon>
     </Compile>
     <Compile Include="Admin\SuaBaiViet.aspx.cs">
       <DependentUpon>SuaBaiViet.aspx</DependentUpon>
