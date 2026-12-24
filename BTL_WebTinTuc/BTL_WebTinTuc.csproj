@@ -73,6 +73,9 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Admin\QuanLyBaiViet.aspx" />
+    <Content Include="Admin\SuaBaiViet.aspx" />
+    <Content Include="Admin\ThemMoiBaiViet.aspx" />
     <Content Include="aspnet_client\FreeTextBox\FTB-FreeTextBox.js" />
     <Content Include="aspnet_client\FreeTextBox\FTB-ImageGallery.js" />
     <Content Include="aspnet_client\FreeTextBox\FTB-Pro.js" />
@@ -727,6 +730,27 @@
     <Content Include="ChiTietTin.aspx" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Admin\QuanLyBaiViet.aspx.cs">
+      <DependentUpon>QuanLyBaiViet.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\QuanLyBaiViet.aspx.designer.cs">
+      <DependentUpon>QuanLyBaiViet.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\SuaBaiViet.aspx.cs">
+      <DependentUpon>SuaBaiViet.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\SuaBaiViet.aspx.designer.cs">
+      <DependentUpon>SuaBaiViet.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\ThemMoiBaiViet.aspx.cs">
+      <DependentUpon>ThemMoiBaiViet.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\ThemMoiBaiViet.aspx.designer.cs">
+      <DependentUpon>ThemMoiBaiViet.aspx</DependentUpon>
+    </Compile>
     <Compile Include="App_Code\NguoiDung.cs" />
     <Compile Include="App_Code\QTV.cs" />
     <Compile Include="App_Code\NhaBao.cs" />
@@ -807,6 +831,9 @@
   <ItemGroup>
     <Folder Include="AnhBaiViet\" />
     <Folder Include="images\" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Properties\licenses.licx" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
