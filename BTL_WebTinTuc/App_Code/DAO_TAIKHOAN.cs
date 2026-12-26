@@ -19,16 +19,20 @@ public class DAO_TAIKHOAN : BasePage
                 return null;
 
             DataRow row = ds.Tables[0].Rows[0];
-            string tenQuyen = row["TenQuyen"].ToString();
 
             // Khởi tạo đúng lớp con theo quyền lấy được từ bảng PhanQuyen
+            int maQuyen = Convert.ToInt32(row["MaQuyen"]);
+
             NguoiDung nd;
-            if (tenQuyen == "QTV")
+            if (maQuyen == 0)
+                nd = new TongQTV();   // Tài khoản admin cứng
+            else if (maQuyen == 1)
                 nd = new QTV();
-            else if (tenQuyen == "NhaBao")
+            else if (maQuyen == 2)
                 nd = new NhaBao();
             else
                 nd = new NguoiXem();
+
 
             // Gán thông tin tài khoản vào đối tượng
             nd.MaTaiKhoan = Convert.ToInt32(row["MaTaiKhoan"]);

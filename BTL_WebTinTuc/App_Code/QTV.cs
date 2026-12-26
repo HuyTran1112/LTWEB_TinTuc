@@ -11,3 +11,14 @@
     public override bool CoQuyenVietBai() { return true; }
     //Trả về true/false: có được vào trang Quản lý / Thêm / Sửa bài viết không.
 }
+
+// Lớp Admin cứng (MaQuyen = 0) - toàn quyền quản lý tất cả tài khoản
+public class TongQTV : NguoiDung
+{
+    public override int MaQuyen { get { return 0; } }
+    public override string TenQuyen { get { return "TongQTV"; } }
+    public override string TrangMacDinh() { return "~/Admin/QuanLyBaiViet.aspx"; }
+    public override bool CoQuyenQuanTri() { return true; }
+    public override bool CoQuyenVietBai() { return true; }
+    public override bool LaAdminCung() { return true; }
+}

@@ -13,4 +13,7 @@ public abstract class NguoiDung
     public abstract string TrangMacDinh();
     public abstract bool CoQuyenQuanTri();
     public abstract bool CoQuyenVietBai();
+    // Mặc định các vai trò thường không phải admin cứng
+    public virtual bool LaAdminCung() { return false; }
+
 }
