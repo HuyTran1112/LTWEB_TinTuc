@@ -88,6 +88,7 @@ namespace BTL_WebTinTuc.Admin
                     anhDaiDien = "AnhBaiViet/" + tenMoi;                               // gán đường dẫn ảnh
 
                     daoBV.CapNhat_AnhBaiViet(maBaiVietMoi, anhDaiDien);                // cập nhật đường dẫn ảnh vào CSDL
+                    
                 }
 
                 lb_ThongBao.Text = "Đã thêm mới bài viết thành công!";
@@ -117,6 +118,7 @@ namespace BTL_WebTinTuc.Admin
             string khongDau = sb.ToString().Replace('đ', 'd').Replace('Đ', 'D');
             return System.Text.RegularExpressions.Regex.Replace(khongDau, @"[^a-zA-Z0-9]", "");
         }
+
 
     }
 }

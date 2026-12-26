@@ -846,6 +846,7 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="AnhBaiViet\" />
+    <Folder Include="AnhNoiDung\" />
     <Folder Include="images\" />
   </ItemGroup>
   <ItemGroup>

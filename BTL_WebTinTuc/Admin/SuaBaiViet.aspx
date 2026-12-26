@@ -29,7 +29,7 @@
     <br /><br />
 
     Nội dung:<br />
-    <FTB:FreeTextBox ID="ftb_NoiDung" runat="server" ImageGalleryPath="~/AnhBaiViet/" Width="760px" Height="280px"
+    <FTB:FreeTextBox ID="ftb_NoiDung" runat="server" ImageGalleryPath="~/AnhNoiDung/" Width="760px" Height="280px"
         ToolbarLayout="ParagraphMenu,FontFacesMenu,FontSizesMenu,FontForeColorsMenu|Bold,Italic,Underline,Strikethrough;Superscript,Subscript,RemoveFormat|JustifyLeft,JustifyRight,JustifyCenter,JustifyFull;BulletedList,NumberedList,Indent,Outdent;CreateLink,Unlink,InsertImage,InsertRule|Cut,Copy,Paste;Undo,Redo,Print,InsertImageFromGallery">
     </FTB:FreeTextBox>
     <br /><br />
