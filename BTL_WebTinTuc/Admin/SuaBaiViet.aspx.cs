@@ -83,7 +83,9 @@ namespace BTL_WebTinTuc.Admin
 
                 string tenGoc = Path.GetFileNameWithoutExtension(ful_AnhDaiDien.FileName);
                 string duoi = Path.GetExtension(ful_AnhDaiDien.FileName);
-                string tenMoi = tenGoc + "_" + DateTime.Now.ToString("ddMMyyyyHHmmss") + duoi;
+                NguoiDung nd = Session["NguoiDung"] as NguoiDung;
+                string tenTacGia = nd != null ? ChuanHoaTenFile(nd.HoTen) : "TacGia";
+                string tenMoi = DateTime.Now.ToString("ddMMyy_HHmmss") + "_" + tenTacGia + "_" + maBaiViet.ToString("D2") + Path.GetExtension(ful_AnhDaiDien.FileName);
 
                 ful_AnhDaiDien.SaveAs(thuMuc + tenMoi);
                 anh = "AnhBaiViet/" + tenMoi;
@@ -99,6 +101,20 @@ namespace BTL_WebTinTuc.Admin
 
             daoBV.Sua_BaiViet(bv);
             Response.Redirect("QuanLyBaiViet.aspx");
+        }
+
+        private string ChuanHoaTenFile(string hoTen)
+        {
+            if (string.IsNullOrWhiteSpace(hoTen)) return "TacGia";
+            string normalized = hoTen.Normalize(System.Text.NormalizationForm.FormD);
+            System.Text.StringBuilder sb = new System.Text.StringBuilder();
+            foreach (char c in normalized)
+            {
+                if (System.Globalization.CharUnicodeInfo.GetUnicodeCategory(c) != System.Globalization.UnicodeCategory.NonSpacingMark)
+                    sb.Append(c);
+            }
+            string khongDau = sb.ToString().Replace('đ', 'd').Replace('Đ', 'D');
+            return System.Text.RegularExpressions.Regex.Replace(khongDau, @"[^a-zA-Z0-9]", "");
         }
     }
 }

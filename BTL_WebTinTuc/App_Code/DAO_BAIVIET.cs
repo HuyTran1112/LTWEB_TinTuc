@@ -76,20 +76,38 @@ public class DAO_BAIVIET : BasePage
         }
     }
 
-    // Thêm bài viết mới (NgayDang tự lấy GETDATE() trong SQL)
+    // Thêm bài viết mới (NgayDang tự lấy GETDATE() trong SQL) và trả về MaBaiViet vừa tạo
     // Proc: sp_Them_BaiViet @TieuDe, @TomTat, @NoiDung, @AnhDaiDien, @MaChuyenMuc, @MaTacGia
-    public void Them_BaiViet(BaiViet bv)
+    public int Them_BaiViet(BaiViet bv)
     {
         try
         {
-            SqlDataAccess.ExecuteNonQuery(Connection, "sp_Them_BaiViet",
+            DataSet ds = SqlDataAccess.ExecuteDataset(Connection, "sp_Them_BaiViet",
                 bv.TieuDe, bv.TomTat, bv.NoiDung, bv.AnhDaiDien, bv.MaChuyenMuc, bv.MaTacGia);
+            if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
+                return Convert.ToInt32(ds.Tables[0].Rows[0]["MaBaiVietMoi"]);
+            return 0;
         }
         catch (Exception ex)
         {
             throw ex;
         }
     }
+
+    // Cập nhật đường dẫn ảnh đại diện cho bài viết theo mã
+    // Proc: sp_CapNhat_AnhBaiViet @MaBaiViet, @AnhDaiDien
+    public void CapNhat_AnhBaiViet(int maBaiViet, string anhDaiDien)
+    {
+        try
+        {
+            SqlDataAccess.ExecuteNonQuery(Connection, "sp_CapNhat_AnhBaiViet", maBaiViet, anhDaiDien);
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+    }
+
 
     // Cập nhật bài viết đã có
     // Proc: sp_Sua_BaiViet @MaBaiViet, @TieuDe, @TomTat, @NoiDung, @AnhDaiDien, @MaChuyenMuc
