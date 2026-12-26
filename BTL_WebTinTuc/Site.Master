@@ -1,39 +1,232 @@
 ﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="BTL_WebTinTuc.Site" %>
-
 <!DOCTYPE html>
 <html>
 <head runat="server">
     <meta charset="utf-8" />
-    <title>Website Tin Tức</title>
+    <title>WEB TIN TỨC</title>
     <style type="text/css">
-        body { font-family: Arial, sans-serif; margin: 0; background: #f4f6f9; color: #222; }
-        .container { width: 1200px; 
-margin: 0 auto; background: #fff; padding: 16px 24px; min-height: 92vh; }
-        .topbar { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #0055a5; padding-bottom: 10px; margin-bottom: 16px; }
-        .brand { font-size: 22px; font-weight: bold; color: #0055a5; text-decoration: none; }
-        .nav-right a { margin-left: 12px; color: #0055a5; text-decoration: none; font-size: 14px; }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f4f5f7;
+            color: #222;
+        }
+        a { text-decoration: none; color: inherit; }
+
+        /* ===== HEADER TRẮNG ===== */
+        .site-header {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .header-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+        .brand-logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: #c62828;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+        /* Thanh tìm kiếm ở giữa Header */
+        .header-search {
+            flex: 1;
+            max-width: 460px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .search-input {
+            flex: 1;
+            height: 36px;
+            padding: 0 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 4px;
+            font-size: 14px;
+            outline: none;
+        }
+        .search-input:focus {
+            border-color: #c62828;
+        }
+        .search-btn {
+            height: 36px;
+            padding: 0 18px;
+            background-color: #b71c1c;
+            color: #ffffff;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .search-btn:hover { background-color: #9b1616; }
+
+        /* Khu vực tài khoản bên phải */
+        .header-auth {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+        .auth-link {
+            color: #b71c1c;
+            font-weight: 500;
+        }
+        .auth-link:hover { text-decoration: underline; }
+        .auth-sep { color: #ccc; }
+
+       /* ===== THANH MENU ĐỎ ===== */
+        .main-nav {
+            background-color: #c62828;
+        }
+        .nav-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 20px;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .nav-left {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start; /* Dồn các danh mục đứng gần nhau về bên trái */
+            gap: 4px;
+            flex-wrap: nowrap;
+        }
+        .nav-home-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 4px;
+            object-fit: contain;
+            display: block;
+            padding: 4px;
+            margin-right: 4px;
+            background-color: transparent; /* Bỏ nền trắng */
+            transition: background-color 0.15s;
+        }
+        .nav-home-btn:hover {
+            background-color: #8e1616; /* Hover đậm giống các mục menu */
+        }
+
+        .nav-item {
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 12px 14px;
+            white-space: nowrap;
+            display: inline-block;
+            transition: background-color 0.15s;
+        }
+        .nav-item:hover {
+            background-color: #8e1616; /* Nền đậm hơn màu gốc #c62828 khi di chuột */
+        }
+        .nav-more-ddl {
+            background-color: #9e1c1c;
+            color: #ffffff;
+            border: 1px solid rgba(255,255,255,0.4);
+            border-radius: 4px;
+            padding: 5px 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            outline: none;
+            transition: background-color 0.15s;
+        }
+        .nav-more-ddl:hover {
+            background-color: #7d1313;
+        }
+        .nav-more-ddl option {
+            background-color: #ffffff;
+            color: #222222;
+        }
+
+
+        /* ===== KHUNG NỘI DUNG CHÍNH ===== */
+        .page-container {
+            max-width: 1180px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
     </style>
-    <asp:ContentPlaceHolder ID="cph_Head" runat="server"></asp:ContentPlaceHolder>
+    <asp:ContentPlaceHolder ID="cph_Head" runat="server" />
 </head>
 <body>
     <form id="form1" runat="server">
-        <div class="container">
-            <div class="topbar">
-                <asp:HyperLink ID="hl_Logo" runat="server" CssClass="brand" NavigateUrl="~/TrangChu.aspx">WEBSITE TIN TỨC</asp:HyperLink>
-                <div class="nav-right">
-                    <asp:Label ID="lb_Chao" runat="server"></asp:Label>
-                    <asp:HyperLink ID="hl_QuanTri" runat="server" NavigateUrl="~/Admin/QuanLyBaiViet.aspx" Visible="false">Quản trị bài viết</asp:HyperLink>
-                    <asp:HyperLink ID="hl_DangNhap" runat="server" NavigateUrl="~/DangNhap.aspx">Đăng nhập</asp:HyperLink>
-                    <asp:HyperLink ID="hl_DangKy" runat="server" NavigateUrl="~/DangKy.aspx">Đăng ký</asp:HyperLink>
-                    <%-- CausesValidation="false" để không bị Validator chặn khi bấm Đăng xuất --%>
-                    <asp:LinkButton ID="lbn_DangXuat" runat="server" CausesValidation="false" Visible="false" OnClick="lbn_DangXuat_Click">Đăng xuất</asp:LinkButton>
+        <!-- HEADER TRẮNG -->
+        <header class="site-header">
+            <div class="header-inner">
+                <asp:HyperLink ID="hl_Logo" runat="server" NavigateUrl="~/TrangChu.aspx" CssClass="brand-logo">
+                    WEB TIN TỨC
+                </asp:HyperLink>
+
+                <!-- Thanh tìm kiếm ở giữa -->
+                <div class="header-search">
+                    <asp:TextBox ID="txt_TimKiem" runat="server" CssClass="search-input" placeholder="Tìm kiếm tin tức..." />
+                    <asp:Button ID="btn_TimKiem" runat="server" Text="Tìm" CssClass="search-btn"
+                        CausesValidation="false" OnClick="btn_TimKiem_Click" />
+                </div>
+
+                <!-- Khu vực đăng nhập / chào người dùng -->
+                <div class="header-auth">
+                    <asp:Label ID="lb_Chao" runat="server" />
+                    <asp:HyperLink ID="hl_QuanLi" runat="server" NavigateUrl="~/Admin/QuanLyBaiViet.aspx"
+                        CssClass="auth-link" Visible="false">Quản lí</asp:HyperLink>
+                    <asp:HyperLink ID="hl_DangNhap" runat="server" NavigateUrl="~/DangNhap.aspx"
+                        CssClass="auth-link">Đăng nhập</asp:HyperLink>
+                    <asp:Label ID="lb_NganCach" runat="server" Text="|" CssClass="auth-sep" />
+                    <asp:HyperLink ID="hl_DangKy" runat="server" NavigateUrl="~/DangKy.aspx"
+                        CssClass="auth-link">Đăng ký</asp:HyperLink>
+                    <asp:LinkButton ID="lbn_DangXuat" runat="server" CssClass="auth-link"
+                        CausesValidation="false" Visible="false" OnClick="lbn_DangXuat_Click">Đăng xuất</asp:LinkButton>
                 </div>
             </div>
+        </header>
 
-            <%-- Chỗ trống để các trang con đổ nội dung riêng vào --%>
-            <asp:ContentPlaceHolder ID="cph_NoiDung" runat="server"></asp:ContentPlaceHolder>
+        <!-- THANH MENU ĐỎ -->
+        <nav class="main-nav">
+            <div class="nav-inner">
+                <div class="nav-left">
+                    <!-- Ô 1: Icon hình nhà (home.jpg) về trang chủ -->
+                    <asp:ImageButton ID="ibn_Home" runat="server" ImageUrl="~/images/home.png"
+                        ToolTip="Trang chủ" AlternateText="Trang chủ" CssClass="nav-home-btn"
+                        CausesValidation="false" OnClick="ibn_Home_Click" />
 
-        </div>
+                    <!-- Ô 2: Mới nhất -->
+                    <asp:HyperLink ID="hl_MoiNhat" runat="server" NavigateUrl="~/TrangChu.aspx?sapxep=MOI"
+                        CssClass="nav-item">Mới nhất</asp:HyperLink>
+
+                    <!-- Các danh mục dàn đều trên thanh menu -->
+                    <asp:Repeater ID="rpt_MenuChuyenMuc" runat="server">
+                        <ItemTemplate>
+                            <a class="nav-item" href='<%# ResolveUrl("~/TrangChu.aspx?cm=" + Eval("MaChuyenMuc")) %>'>
+                                <%# Eval("TenChuyenMuc") %>
+                            </a>
+                        </ItemTemplate>
+                    </asp:Repeater>
+                </div>
+
+                <!-- Ô cuối: Xem thêm (chỉ hiện khi danh mục nhiều hơn số lượng cho phép) -->
+                <asp:DropDownList ID="ddl_XemThem" runat="server" CssClass="nav-more-ddl"
+                    AutoPostBack="true" CausesValidation="false" Visible="false"
+                    OnSelectedIndexChanged="ddl_XemThem_SelectedIndexChanged" />
+            </div>
+        </nav>
+
+        <!-- NỘI DUNG TỪNG TRANG -->
+        <main class="page-container">
+            <asp:ContentPlaceHolder ID="cph_NoiDung" runat="server" />
+        </main>
     </form>
 </body>
 </html>

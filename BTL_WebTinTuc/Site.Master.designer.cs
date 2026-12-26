@@ -42,6 +42,24 @@ namespace BTL_WebTinTuc
         protected global::System.Web.UI.WebControls.HyperLink hl_Logo;
 
         /// <summary>
+        /// txt_TimKiem control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txt_TimKiem;
+
+        /// <summary>
+        /// btn_TimKiem control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btn_TimKiem;
+
+        /// <summary>
         /// lb_Chao control.
         /// </summary>
         /// <remarks>
@@ -51,13 +69,13 @@ namespace BTL_WebTinTuc
         protected global::System.Web.UI.WebControls.Label lb_Chao;
 
         /// <summary>
-        /// hl_QuanTri control.
+        /// hl_QuanLi control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.HyperLink hl_QuanTri;
+        protected global::System.Web.UI.WebControls.HyperLink hl_QuanLi;
 
         /// <summary>
         /// hl_DangNhap control.
@@ -67,6 +85,15 @@ namespace BTL_WebTinTuc
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HyperLink hl_DangNhap;
+
+        /// <summary>
+        /// lb_NganCach control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lb_NganCach;
 
         /// <summary>
         /// hl_DangKy control.
@@ -85,6 +112,42 @@ namespace BTL_WebTinTuc
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton lbn_DangXuat;
+
+        /// <summary>
+        /// ibn_Home control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.ImageButton ibn_Home;
+
+        /// <summary>
+        /// hl_MoiNhat control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HyperLink hl_MoiNhat;
+
+        /// <summary>
+        /// rpt_MenuChuyenMuc control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Repeater rpt_MenuChuyenMuc;
+
+        /// <summary>
+        /// ddl_XemThem control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.DropDownList ddl_XemThem;
 
         /// <summary>
         /// cph_NoiDung control.
